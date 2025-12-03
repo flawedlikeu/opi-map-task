@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мапа міст України</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { height: 100vh; width: 100vw; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Центр Украины
+        var map = L.map('map').setView([49.0, 32.0], 6);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+        }).addTo(map);
+
+        // Реальные города
+        L.marker([46.4775, 30.7326]).addTo(map).bindPopup('Одеса');
+        L.marker([49.8397, 24.0297]).addTo(map).bindPopup('Львів');
+        L.marker([49.9935, 36.2304]).addTo(map).bindPopup('Харків');
+
+    </script>
+</body>
+</html>
